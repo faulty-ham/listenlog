@@ -1,7 +1,25 @@
 {
-  "exported_at": "2026-12-03T13:00:53.651913Z",
-  "album_count": 2793,
+  "exported_at": "2026-12-04T19:30:34.711662Z",
+  "album_count": 2794,
   "albums": [
+    {
+      "id": "mx8ag2crbbgmc30ypnw",
+      "artist": "Mitski",
+      "album": "The Land: The Live Album",
+      "date": "2025-10-16",
+      "rating": null,
+      "notes": null,
+      "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mx8ag2crbbgmc30ypnw.jpg?v=1796346703764",
+      "artFallback": null,
+      "mbid": "3cb062b6-b6c9-41ee-a8ea-9dcaf039cd9e",
+      "wantToListen": true,
+      "hardToFind": false,
+      "unmatched": false,
+      "releaseType": "live",
+      "inPlexLibrary": false,
+      "added": 1796346702315,
+      "updatedAt": "2026-12-04T01:11:43.894089+00:00"
+    },
     {
       "id": "mx6qpbarrbo6mx0tbw",
       "artist": "Waxahatchee",
@@ -50289,7 +50307,6 @@
         "mqe1stf246t9ejw5evv",
         "mtdrcg9ek5tuneabibj",
         "mrnxhio7i7hdh546yv9",
-        "mqe1stf3j8b8th4ctk",
         "mqe1stf3b0vo8aqaj87",
         "mvrtet3thjdl8tnr53u",
         "mwbhcl1eq2blcp4zww",
@@ -50297,7 +50314,7 @@
         "mqe1stf3w7mi2q3wjj"
       ],
       "created_at": "2026-10-09T21:38:55.214409+00:00",
-      "updated_at": "2026-11-29T18:10:20.705322+00:00"
+      "updated_at": "2026-12-04T01:11:19.339678+00:00"
     }
   ]
 }
