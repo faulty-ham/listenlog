@@ -49,7 +49,7 @@
  *
  *   GET /?artist=X&album=Y&year=YYYY&checkOnly=1
  *     -> pure library-presence lookup, no rating ever touched:
- *        { inLibrary: true, matchType: 'exact' | 'partial' }
+ *        { inLibrary: true, matchType: 'exact' | 'partial', plex: {key,artist,album,year,type} }
  *        { inLibrary: false, partial: { key, artist, album, year } }   (year-mismatch candidate)
  *        { inLibrary: false, suggestions: [{key,artist,album,year}, ...] }  (nothing matched)
  *        { inLibrary: false }   (no music library found)
@@ -171,6 +171,13 @@ function findMatch(plexAlbums, artist, album, year) {
   if (titleOnly) return { tier: 'partial', reason: 'title-only', album: titleOnly };
 
   return null;
+}
+
+// The Plex album a match points at — the app stores this so the person can see
+// (and undo) what each entry is tied to
+function plexInfo(match) {
+  const p = match.album;
+  return { key: p.ratingKey, artist: p.artist, album: p.title, year: p.year, type: match.tier };
 }
 
 // For the presence-only check: exact matches always count, and partial
@@ -309,7 +316,7 @@ export default {
         const match = findMatch(plexAlbums, artist, album, year);
 
         if (countsAsPresent(match)) {
-          return new Response(JSON.stringify({ inLibrary: true, matchType: match.tier }), {
+          return new Response(JSON.stringify({ inLibrary: true, matchType: match.tier, plex: plexInfo(match) }), {
             status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
           });
         }
@@ -364,7 +371,7 @@ export default {
       if (match && match.tier === 'exact') {
         const { ok, plexRating, error } = await rateAlbum(env.PLEX_URL, env.PLEX_TOKEN, match.album.ratingKey, rating);
         // matched:false on failure — the app treats matched:true as "rating saved"
-        return new Response(JSON.stringify(ok ? { matched: true, plexRating } : { matched: false, error: error || 'Rate call failed' }), {
+        return new Response(JSON.stringify(ok ? { matched: true, plexRating, plex: plexInfo(match) } : { matched: false, error: error || 'Rate call failed' }), {
           status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
       }

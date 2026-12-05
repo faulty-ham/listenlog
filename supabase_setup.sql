@@ -27,6 +27,9 @@ create table if not exists public.albums (
   deleted_at      timestamptz                       -- soft delete
 );
 
+-- 1b. Which Plex album each entry is tied to: {key, artist, album, year, type}
+alter table public.albums add column if not exists plex jsonb;
+
 -- 2. Row Level Security: each account can only read/write its own rows
 alter table public.albums enable row level security;
 drop policy if exists "Users manage own albums" on public.albums;

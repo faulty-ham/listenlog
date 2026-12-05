@@ -73,6 +73,7 @@ jobs:
                   'hardToFind':   row.get('hard_to_find', False) or False,
                   'unmatched':    row.get('unmatched', False) or False,
                   'releaseType':  row.get('release_type') or '',
+                  'plex':         row.get('plex') or None,
                   'inPlexLibrary': row.get('in_plex_library', False) or False,
                   'added':        row.get('added', 0),
                   'updatedAt':    row.get('updated_at'),
