@@ -2718,7 +2718,18 @@ function classifyPlexMatch(a, idx) {
   const edition = (idx.byArtist.get(na) || []).find(({ nt }) =>
     nt !== normAlbum && (nt.startsWith(normAlbum + ' ') || normAlbum.startsWith(nt + ' ')));
   if (edition) return { tier: 'partial', reason: 'edition / reissue title', plex: edition.p };
-  const titleOnly = (idx.byTitle.get(normAlbum) || [])[0];
+  // Same title and year, and one artist credit is the other plus extra words
+  // ("Bob Dylan" vs "Bob Dylan and the Band"): the same album, credited differently
+  const sameTitle = idx.byTitle.get(normAlbum) || [];
+  const family = (x, z) => x.length >= 3 && z.length >= 3 && (x.startsWith(z + ' ') || z.startsWith(x + ' '));
+  const credit = sameTitle.filter(p => family(na, _auNorm(p.artist)));
+  if (credit.length) {
+    const yc = y ? credit.filter(p => p.year && parseInt(p.year, 10) === y) : [];
+    if (yc.length) return { tier: 'exact', plex: yc[0] };
+    if (credit.length === 1 && (!y || !credit[0].year)) return { tier: 'exact', plex: credit[0] };
+    return { tier: 'partial', reason: 'artist credit differs, year doesn’t match', plex: credit[0] };
+  }
+  const titleOnly = sameTitle[0];
   if (titleOnly) return { tier: 'partial', reason: 'different artist credit', plex: titleOnly };
   return { tier: 'none' };
 }
