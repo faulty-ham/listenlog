@@ -618,6 +618,12 @@ tr.album-row:active{background:var(--surface2)}
 .qr-plex-match.hidden{display:none}
 .qr-plex-match-text{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}
 .qr-plex-match-text b{color:var(--text);font-weight:600}
+.au-list{display:flex;flex-direction:column;gap:6px;max-height:55vh;overflow-y:auto}
+.au-sec{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 0 2px}
+.au-row{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius)}
+.au-row .au-txt{flex:1;min-width:0;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+.au-row .au-txt small{display:block;color:var(--muted);font-size:12px}
+.au-row .btn-ghost{font-size:12px;padding:4px 9px;flex:none}
 .qr-plex-mini{font-size:12px;padding:4px 9px;flex:none}
 .qr-plex-mini.wrong{color:var(--danger);border-color:rgba(201,122,122,.45)}
 .qr-plex-mini.hidden{display:none}
@@ -680,6 +686,7 @@ tr.album-row:active{background:var(--surface2)}
       <a href="#" id="header-resync-link" role="menuitem">Resync</a>
       <a href="#" id="header-export-link" role="menuitem">Export CSV</a>
       <a href="#" id="header-restore-link" role="menuitem">Restore from backup</a>
+      <a href="#" id="header-audit-link" role="menuitem">Audit Plex matches</a>
       <a href="#" id="header-plexkey-link" role="menuitem">Plex sync key</a>
       <a href="#" id="header-sign-out-link" role="menuitem" class="danger">Sign out</a>
     </div>
@@ -934,6 +941,19 @@ tr.album-row:active{background:var(--surface2)}
       <button class="btn-ghost" id="qr-jump-artist" style="margin-right:auto">Jump to Artist</button>
       <button class="btn-primary" id="qr-save">Save</button>
       <button class="btn-ghost" id="qr-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- PLEX AUDIT MODAL -->
+<div class="modal-overlay" id="plex-audit-modal" style="z-index:150">
+  <div class="modal wide">
+    <h3 style="margin-bottom:2px">Plex match audit</h3>
+    <p id="au-summary" style="color:var(--muted);font-size:14px;margin-bottom:12px"></p>
+    <div id="au-list" class="au-list"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="au-remove-none" style="color:var(--danger);margin-right:auto">Remove tag from all “not in Plex”</button>
+      <button class="btn-primary" id="au-close">Done</button>
     </div>
   </div>
 </div>
@@ -2654,6 +2674,147 @@ function syncQrToggles() {
     document.getElementById('qr-plex-wrong').classList.toggle('hidden', !qrPlex);
   }
 }
+// ── Plex match audit ────────────────────────────────────────────
+// Checks every album tagged In Plex against the real Plex library in one go:
+// exact matches get their Plex album recorded silently; anything loose or
+// missing is listed for review. Matching mirrors the Worker's findMatch(), but
+// runs here against one downloaded album list (looping 2,000+ lookups through
+// the Worker would blow its CPU limit).
+const _auNorm = s => {
+  const raw = String(s || '').toLowerCase().trim();
+  const out = raw.normalize('NFKD').replace(/\p{M}/gu, '').replace(/^(the|a|an)\s+/, '')
+    .replace(/[^\p{L}\p{N}\s]/gu, '').replace(/\s+/g, ' ').trim();
+  return out || raw;
+};
+const _auTight = s => _auNorm(s).replace(/\s+/g, '');
+function buildPlexIndex(list) {
+  const byKey = new Map(), byArtist = new Map(), byTitle = new Map(), byRatingKey = new Map();
+  const push = (m, k, v) => { const arr = m.get(k); if (arr) arr.push(v); else m.set(k, [v]); };
+  for (const p of list) {
+    const na = _auNorm(p.artist), nt = _auNorm(p.album);
+    push(byKey, na + '\u0001' + _auTight(p.album), p);
+    push(byArtist, na, { p, nt });
+    push(byTitle, nt, p);
+    byRatingKey.set(String(p.key), p);
+  }
+  return { byKey, byArtist, byTitle, byRatingKey };
+}
+function classifyPlexMatch(a, idx) {
+  const na = _auNorm(a.artist), normAlbum = _auNorm(a.album);
+  const y = parseInt(extractYear(a.date || ''), 10) || null;
+  const cands = idx.byKey.get(na + '\u0001' + _auTight(a.album));
+  if (cands && cands.length) {
+    const undated = cands.filter(p => !p.year);
+    if (y) {
+      const ym = cands.filter(p => p.year && parseInt(p.year, 10) === y);
+      if (ym.length) return { tier: 'exact', plex: ym[0] };
+      if (cands.length === 1 && undated.length === 1) return { tier: 'exact', plex: undated[0] };
+      if (undated.length) return { tier: 'partial', reason: 'several editions, can’t tell which', plex: undated[0] };
+      return { tier: 'partial', reason: 'different release year', plex: cands[0] };
+    }
+    if (cands.length === 1) return { tier: 'exact', plex: cands[0] };
+    return { tier: 'partial', reason: 'several editions, can’t tell which', plex: cands[0] };
+  }
+  const edition = (idx.byArtist.get(na) || []).find(({ nt }) =>
+    nt !== normAlbum && (nt.startsWith(normAlbum + ' ') || normAlbum.startsWith(nt + ' ')));
+  if (edition) return { tier: 'partial', reason: 'edition / reissue title', plex: edition.p };
+  const titleOnly = (idx.byTitle.get(normAlbum) || [])[0];
+  if (titleOnly) return { tier: 'partial', reason: 'different artist credit', plex: titleOnly };
+  return { tier: 'none' };
+}
+
+let _auItems = [];
+async function auditPlexMatches() {
+  const tagged = albums.filter(a => a.inPlexLibrary);
+  if (!tagged.length) { showToast('No albums are tagged In Plex'); return; }
+  showToast('Checking against your Plex library…');
+  let list;
+  try {
+    const res = await plexProxyFetch(`${PLEX_PROXY_URL}?list=1`);
+    const j = res.ok ? await res.json() : null;
+    if (!j || !Array.isArray(j.albums)) throw new Error(res.ok ? (j && j.error) || 'unexpected reply' : `HTTP ${res.status}`);
+    list = j.albums;
+  } catch (e) {
+    console.error('Plex audit failed:', e);
+    showToast("Couldn't read your Plex library — has the Plex Worker been redeployed with the latest code?", 'err');
+    return;
+  }
+  if (!list.length) { showToast('Plex returned no albums — nothing to compare against', 'err'); return; }
+  const idx = buildPlexIndex(list);
+  const changed = [];
+  let exact = 0, kept = 0;
+  _auItems = [];
+  for (const a of tagged) {
+    // A match the person already confirmed stays, as long as that album still exists in Plex
+    if (a.plex && a.plex.type === 'confirmed' && idx.byRatingKey.has(String(a.plex.key))) { kept++; continue; }
+    const c = classifyPlexMatch(a, idx);
+    if (c.tier === 'exact') {
+      exact++;
+      const plex = normPlex({ ...c.plex, type: 'exact' });
+      if (JSON.stringify(a.plex || null) !== JSON.stringify(plex)) { a.plex = plex; changed.push(a); }
+    } else _auItems.push({ id: a.id, tier: c.tier, reason: c.reason, plex: c.plex });
+  }
+  if (changed.length) queueAlbums(changed);
+  _auItems.sort((x, y) => (x.tier === y.tier ? 0 : x.tier === 'partial' ? -1 : 1));
+  document.getElementById('plex-audit-modal').dataset.exact = String(exact + kept);
+  document.getElementById('plex-audit-modal').dataset.total = String(tagged.length);
+  document.getElementById('plex-audit-modal').classList.add('open');
+  renderPlexAudit();
+}
+function queueAlbums(list) {
+  for (const a of list) _writeQueue.set(a.id, a);
+  safeSetItem('listenLog', JSON.stringify(albums));
+  persistQueue();
+  setSyncStatus('busy', 'saving…');
+  clearTimeout(_flushTimeout);
+  _flushTimeout = setTimeout(flushQueue, 300);
+  render();
+}
+function renderPlexAudit() {
+  const modal = document.getElementById('plex-audit-modal');
+  const box = document.getElementById('au-list');
+  box.innerHTML = '';
+  const nPartial = _auItems.filter(i => i.tier === 'partial').length;
+  const nNone = _auItems.length - nPartial;
+  document.getElementById('au-summary').textContent =
+    `${modal.dataset.exact} of ${modal.dataset.total} tagged albums match a Plex album exactly (recorded).` +
+    (_auItems.length ? ` ${_auItems.length} need a look:` : ' Nothing looks wrong.');
+  document.getElementById('au-remove-none').classList.toggle('hidden', !nNone);
+  const section = t => { const d = document.createElement('div'); d.className = 'au-sec'; d.textContent = t; box.appendChild(d); };
+  const seen = {};
+  for (const it of _auItems) {
+    const a = albums.find(x => x.id === it.id); if (!a) continue;
+    if (!seen[it.tier]) { seen[it.tier] = 1; section(it.tier === 'partial' ? 'Loose matches — is this the right Plex album?' : 'Nothing similar in Plex — probably tagged by mistake'); }
+    const row = document.createElement('div'); row.className = 'au-row';
+    const txt = document.createElement('div'); txt.className = 'au-txt';
+    const yr = extractYear(a.date || '');
+    txt.append(`${a.artist} — ${a.album}${yr ? ` (${yr})` : ''}`);
+    const sm = document.createElement('small');
+    sm.textContent = it.tier === 'partial' ? `Plex has: ${plexLabel(it.plex)} · ${it.reason}` : 'No album like this in your Plex library';
+    txt.appendChild(sm);
+    row.appendChild(txt);
+    const mk = (label, fn, danger) => { const b = document.createElement('button'); b.className = 'btn-ghost'; b.textContent = label; if (danger) b.style.color = 'var(--danger)'; b.addEventListener('click', () => { fn(a, it); _auItems = _auItems.filter(x => x !== it); renderPlexAudit(); }); row.appendChild(b); };
+    if (it.tier === 'partial') mk('Keep', (a, it) => { a.plex = normPlex({ ...it.plex, type: 'confirmed' }); queueAlbums([a]); });
+    mk(it.tier === 'partial' ? 'Wrong' : 'Remove tag', a => { a.inPlexLibrary = false; a.plex = null; queueAlbums([a]); }, true);
+    box.appendChild(row);
+  }
+}
+function closePlexAudit() { document.getElementById('plex-audit-modal').classList.remove('open'); }
+document.getElementById('au-close').addEventListener('click', closePlexAudit);
+document.getElementById('plex-audit-modal').addEventListener('mousedown', e => { _auDown = e.target.id === 'plex-audit-modal'; });
+document.getElementById('plex-audit-modal').addEventListener('click', e => { if (e.target.id === 'plex-audit-modal' && _auDown) closePlexAudit(); });
+document.getElementById('au-remove-none').addEventListener('click', async () => {
+  const none = _auItems.filter(i => i.tier === 'none');
+  if (!none.length) return;
+  if (!(await showConfirmModal('Remove the In Plex tag?', `Remove the tag from ${none.length} album${none.length === 1 ? '' : 's'} that have nothing similar in your Plex library?`, { confirmLabel: 'Remove tags' }))) return;
+  const changed = [];
+  for (const it of none) { const a = albums.find(x => x.id === it.id); if (a) { a.inPlexLibrary = false; a.plex = null; changed.push(a); } }
+  _auItems = _auItems.filter(i => i.tier !== 'none');
+  queueAlbums(changed);
+  renderPlexAudit();
+});
+let _auDown = false;
+
 // ── Generic centered dialogs ────────────────────────────────────
 // Replace native confirm()/prompt() (which browsers pin to the top of the
 // page, not centered like the rest of the app's modals) with Promise-based
@@ -3223,6 +3384,7 @@ document.addEventListener('keydown', e => {
     if (isOpen('prompt-modal')) { closePromptModal(null); return; }
     const lb = document.getElementById('art-lightbox');
     if (lb && lb.style.display !== 'none') { lb.style.display='none'; document.getElementById('art-lightbox-img').src=''; return; }
+    if (isOpen('plex-audit-modal')) { closePlexAudit(); return; }
     if (isOpen('notes-modal')) { closeNotesModal(); return; }
     if (isOpen('bookmarks-modal')) { closeBookmarksModal(); return; }
     if (isOpen('add-modal')) { requestClosePanel(); return; } // a running lookup is discarded safely
@@ -3245,7 +3407,7 @@ document.addEventListener('keydown', e => {
   // Topmost dialog only
   if (isOpen('delete-modal')) { e.preventDefault(); document.getElementById('delete-confirm').click(); return; }
   if (isOpen('prompt-modal')) { e.preventDefault(); document.getElementById('prompt-save').click(); return; }
-  if (isOpen('notes-modal') || isOpen('bookmarks-modal')) return; // they handle their own keys
+  if (isOpen('notes-modal') || isOpen('bookmarks-modal') || isOpen('plex-audit-modal')) return; // they handle their own keys
   if (isOpen('add-modal')) {
     if (_mbLookupInProgress) return; // don't save while lookup is running
     e.preventDefault(); document.getElementById('btn-save').click(); return;
@@ -4290,6 +4452,7 @@ document.getElementById('header-resync-link').addEventListener('click', e => { e
   document.addEventListener('click', e => { if (!menu.contains(e.target) && e.target !== btn) setOpen(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); btn.focus(); } });
 })();
+document.getElementById('header-audit-link').addEventListener('click', e => { e.preventDefault(); auditPlexMatches(); });
 document.getElementById('header-plexkey-link').addEventListener('click', e => { e.preventDefault(); setPlexKey(); });
 document.getElementById('header-export-link').addEventListener('click', e => { e.preventDefault(); exportCsv(); });
 document.getElementById('header-restore-link').addEventListener('click', e => { e.preventDefault(); document.getElementById('restore-file').click(); });

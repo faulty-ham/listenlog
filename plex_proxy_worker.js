@@ -276,6 +276,19 @@ export default {
     if (!env.PLEX_URL || !env.PLEX_TOKEN) return json({ error: 'Worker is missing PLEX_URL or PLEX_TOKEN' }, 500);
 
     const url = new URL(request.url);
+
+    // Whole album list, for the app's "Audit Plex matches" (it matches locally)
+    if (url.searchParams.get('list') === '1') {
+      try {
+        const sectionKey = await getMusicSectionKey(env.PLEX_URL, env.PLEX_TOKEN);
+        if (!sectionKey) return json({ error: 'No music library found' });
+        const all = await fetchAllPlexAlbums(env.PLEX_URL, env.PLEX_TOKEN, sectionKey);
+        return json({ albums: all.map(p => ({ key: p.ratingKey, artist: p.artist, album: p.title, year: p.year })) });
+      } catch (e) {
+        return json({ error: e.message });
+      }
+    }
+
     const artist       = url.searchParams.get('artist') || '';
     const album        = url.searchParams.get('album')  || '';
     const year         = url.searchParams.get('year')   || '';
