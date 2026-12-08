@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-06T18:58:17.425233Z",
+  "exported_at": "2026-12-08T00:11:59.011658Z",
   "album_count": 2794,
   "albums": [
     {
@@ -334,19 +334,25 @@
       "artist": "Star Anna",
       "album": "The Only Thing That Matters",
       "date": "2009-06-16",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mwui02q0f1bytxyy7u.jpg?v=1795512867280",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music/4a/6b/9b/mzi.hunawxlh.jpg/600x600bb.jpg",
       "mbid": "9989a1f7-a283-41b6-8c58-8533d0b30721",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "194013",
+        "type": "exact",
+        "year": "2009",
+        "album": "The Only Thing That Matters",
+        "artist": "Star Anna"
+      },
+      "inPlexLibrary": true,
       "added": 1795512866760,
-      "updatedAt": "2026-11-24T09:34:27.521209+00:00"
+      "updatedAt": "2026-12-07T23:28:25.716977+00:00"
     },
     {
       "id": "mwuhzgnui2umatpehk",
