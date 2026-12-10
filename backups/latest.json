@@ -1,7 +1,32 @@
 {
-  "exported_at": "2026-12-08T22:09:00.675129Z",
-  "album_count": 2794,
+  "exported_at": "2026-12-10T01:11:33.458378Z",
+  "album_count": 2795,
   "albums": [
+    {
+      "id": "mxfhtxrk8txjnz93wve",
+      "artist": "Various Artists",
+      "album": "The Acoustic Folk Box",
+      "date": "2002-04-22",
+      "rating": null,
+      "notes": null,
+      "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxfhtxrk8txjnz93wve.jpg?v=1796782371610",
+      "artFallback": null,
+      "mbid": "668bf778-bc31-48aa-a3db-b5e42dfe911d",
+      "wantToListen": true,
+      "hardToFind": false,
+      "unmatched": false,
+      "releaseType": "compilation",
+      "plex": {
+        "key": "124073",
+        "type": "exact",
+        "year": "2002",
+        "album": "The Acoustic Folk Box",
+        "artist": "Various Artists"
+      },
+      "inPlexLibrary": true,
+      "added": 1796782370096,
+      "updatedAt": "2026-12-09T02:12:58.971879+00:00"
+    },
     {
       "id": "mx8ag2crbbgmc30ypnw",
       "artist": "Mitski",
@@ -16,10 +41,16 @@
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "live",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "193968",
+        "type": "exact",
+        "year": "2025",
+        "album": "The Land: The Live Album",
+        "artist": "Mitski"
+      },
+      "inPlexLibrary": true,
       "added": 1796346702315,
-      "updatedAt": "2026-12-04T01:11:43.894089+00:00"
+      "updatedAt": "2026-12-09T04:11:41.513677+00:00"
     },
     {
       "id": "mx6qpbarrbo6mx0tbw",
@@ -233,19 +264,19 @@
       "artist": "MJ Lenderman",
       "album": "Him",
       "date": "2017-06-15",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mx6qens477r1vhvtw3t.jpg?v=1796252579699",
       "artFallback": null,
       "mbid": "b3267f27-4473-40ae-9f53-11422675abeb",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
       "plex": null,
       "inPlexLibrary": false,
       "added": 1796252578276,
-      "updatedAt": "2026-12-02T23:02:59.510977+00:00"
+      "updatedAt": "2026-12-09T04:11:54.240721+00:00"
     },
     {
       "id": "mx6qbyq556dc3l533to",
@@ -315,19 +346,25 @@
       "artist": "Star Anna & The Laughing Dogs",
       "album": "Alone in This Together",
       "date": "2011-07-12",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mwui2epwao33d2w0prj.jpg?v=1795512976484",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music/58/9a/43/mzi.dnblzijg.jpg/600x600bb.jpg",
       "mbid": "6b04340d-07c5-4b73-9dc0-98b17c0559b4",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "194001",
+        "type": "confirmed",
+        "year": "2011",
+        "album": "Alone in This Together",
+        "artist": "Star Anna"
+      },
+      "inPlexLibrary": true,
       "added": 1795512975621,
-      "updatedAt": "2026-11-24T09:36:16.780389+00:00"
+      "updatedAt": "2026-12-08T23:10:17.895387+00:00"
     },
     {
       "id": "mwui02q0f1bytxyy7u",
@@ -359,12 +396,12 @@
       "artist": "Star Anna",
       "album": "The Sky Is Falling",
       "date": "2014-04-15",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mwuhzgnui2umatpehk.jpg?v=1795512840236",
       "artFallback": null,
       "mbid": "c1740e34-c7bb-4aac-a1eb-748893af56b0",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
@@ -377,7 +414,7 @@
       },
       "inPlexLibrary": true,
       "added": 1795512838170,
-      "updatedAt": "2026-12-06T04:40:05.214607+00:00"
+      "updatedAt": "2026-12-09T04:11:04.661416+00:00"
     },
     {
       "id": "mwugen36ft8l79yrcwu",
@@ -409,12 +446,12 @@
       "artist": "Star Anna",
       "album": "Go to Hell",
       "date": "2013-09-24",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mwugbn756gtg2ghzvog.jpg?v=1795510048395",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/67/c1/a1/67c1a134-ce3a-c424-488f-fc8641d8df83/678277223028.jpg/600x600bb.jpg",
       "mbid": "30854fef-5b32-4da3-b736-aeecbef53c19",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
@@ -427,7 +464,7 @@
       },
       "inPlexLibrary": true,
       "added": 1795510047281,
-      "updatedAt": "2026-12-06T04:40:05.214607+00:00"
+      "updatedAt": "2026-12-09T01:02:18.562101+00:00"
     },
     {
       "id": "mwugavcxt1hug1m1stb",
