@@ -1,7 +1,82 @@
 {
-  "exported_at": "2026-12-10T01:11:33.458378Z",
-  "album_count": 2795,
+  "exported_at": "2026-12-11T03:59:32.823622Z",
+  "album_count": 2798,
   "albums": [
+    {
+      "id": "mxh9510sdfyc7cjrf1e",
+      "artist": "Vetiver",
+      "album": "Up on High",
+      "date": "2019-10-25",
+      "rating": null,
+      "notes": null,
+      "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxh9510sdfyc7cjrf1e.jpg?v=1796888704850",
+      "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/d3/6d/53/d36d53f4-24d3-9fd5-4ce4-40dee04efdb1/194491108557.jpg/600x600bb.jpg",
+      "mbid": "82fef2d8-75f4-4062-afad-75a463deb21f",
+      "wantToListen": true,
+      "hardToFind": false,
+      "unmatched": false,
+      "releaseType": "album",
+      "plex": {
+        "key": "194159",
+        "type": "exact",
+        "year": "2019",
+        "album": "Up on High",
+        "artist": "Vetiver"
+      },
+      "inPlexLibrary": true,
+      "added": 1796888703340,
+      "updatedAt": "2026-12-10T07:45:04.968125+00:00"
+    },
+    {
+      "id": "mxh94pxbjb6zhw8nwn",
+      "artist": "Vetiver",
+      "album": "Tight Knit",
+      "date": "2009-02-17",
+      "rating": null,
+      "notes": null,
+      "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxh94pxbjb6zhw8nwn.jpg?v=1796888689933",
+      "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/ea/cb/59/eacb59cb-38ac-e760-b99f-f7f6cc1e10d9/mzi.heetyiit.jpg/600x600bb.jpg",
+      "mbid": "707bf71e-bd62-44e4-99e3-bbaec6837dc1",
+      "wantToListen": true,
+      "hardToFind": false,
+      "unmatched": false,
+      "releaseType": "album",
+      "plex": {
+        "key": "194170",
+        "type": "exact",
+        "year": "2009",
+        "album": "Tight Knit",
+        "artist": "Vetiver"
+      },
+      "inPlexLibrary": true,
+      "added": 1796888688959,
+      "updatedAt": "2026-12-10T07:44:49.969263+00:00"
+    },
+    {
+      "id": "mxh94047d62lyralidv",
+      "artist": "Vetiver",
+      "album": "Vetiver",
+      "date": "2004-05-10",
+      "rating": null,
+      "notes": null,
+      "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxh94047d62lyralidv.jpg?v=1796888656958",
+      "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Features/e6/64/df/dj.bneivdfh.tif/600x600bb.jpg",
+      "mbid": "56f4e280-8eca-4093-9aa4-bb173a3f2c0b",
+      "wantToListen": true,
+      "hardToFind": false,
+      "unmatched": false,
+      "releaseType": "album",
+      "plex": {
+        "key": "194181",
+        "type": "exact",
+        "year": "2004",
+        "album": "Vetiver",
+        "artist": "Vetiver"
+      },
+      "inPlexLibrary": true,
+      "added": 1796888655511,
+      "updatedAt": "2026-12-10T07:44:17.232773+00:00"
+    },
     {
       "id": "mxfhtxrk8txjnz93wve",
       "artist": "Various Artists",
@@ -421,12 +496,12 @@
       "artist": "Star Anna",
       "album": "Love and Sex and Fear of Death",
       "date": "2024-07-20",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mwugen36ft8l79yrcwu.jpg?v=1795510188212",
       "artFallback": null,
       "mbid": "1e82bc8d-2d51-45cb-aff4-5a3a8dc83a05",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
@@ -439,7 +514,7 @@
       },
       "inPlexLibrary": true,
       "added": 1795510187106,
-      "updatedAt": "2026-12-06T04:40:05.214607+00:00"
+      "updatedAt": "2026-12-10T07:43:20.203479+00:00"
     },
     {
       "id": "mwugbn756gtg2ghzvog",
