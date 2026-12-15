@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-14T02:16:14.734967Z",
+  "exported_at": "2026-12-15T08:07:32.814087Z",
   "album_count": 2798,
   "albums": [
     {
@@ -82,12 +82,12 @@
       "artist": "Various Artists",
       "album": "The Acoustic Folk Box",
       "date": "2002-04-22",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxfhtxrk8txjnz93wve.jpg?v=1796782371610",
       "artFallback": null,
       "mbid": "668bf778-bc31-48aa-a3db-b5e42dfe911d",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "compilation",
@@ -100,7 +100,7 @@
       },
       "inPlexLibrary": true,
       "added": 1796782370096,
-      "updatedAt": "2026-12-09T02:12:58.971879+00:00"
+      "updatedAt": "2026-12-14T20:07:38.049579+00:00"
     },
     {
       "id": "mx8ag2crbbgmc30ypnw",
