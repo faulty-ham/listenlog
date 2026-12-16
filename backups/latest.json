@@ -1,7 +1,32 @@
 {
-  "exported_at": "2026-12-15T08:07:32.814087Z",
+  "exported_at": "2026-12-16T04:53:55.266114Z",
   "album_count": 2798,
   "albums": [
+    {
+      "id": "mxpadf1gs075apexn9t",
+      "artist": "Alexander Spence",
+      "album": "Oar",
+      "date": "1969-05-19",
+      "rating": 3,
+      "notes": null,
+      "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxpadf1gs075apexn9t.jpg?v=1797374506511",
+      "artFallback": null,
+      "mbid": "af8b07a2-c313-4f66-adfe-76609c7201c8",
+      "wantToListen": false,
+      "hardToFind": false,
+      "unmatched": false,
+      "releaseType": "album",
+      "plex": {
+        "key": "194194",
+        "type": "confirmed",
+        "year": "1969",
+        "album": "Oar",
+        "artist": "Alexander \"Skip\" Spence"
+      },
+      "inPlexLibrary": true,
+      "added": 1797374503780,
+      "updatedAt": "2026-12-15T22:42:29.84053+00:00"
+    },
     {
       "id": "mxh9510sdfyc7cjrf1e",
       "artist": "Vetiver",
@@ -107,12 +132,12 @@
       "artist": "Mitski",
       "album": "The Land: The Live Album",
       "date": "2025-10-16",
-      "rating": null,
+      "rating": 4,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mx8ag2crbbgmc30ypnw.jpg?v=1796346703764",
       "artFallback": null,
       "mbid": "3cb062b6-b6c9-41ee-a8ea-9dcaf039cd9e",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "live",
@@ -125,7 +150,7 @@
       },
       "inPlexLibrary": true,
       "added": 1796346702315,
-      "updatedAt": "2026-12-09T04:11:41.513677+00:00"
+      "updatedAt": "2026-12-16T01:37:09.643721+00:00"
     },
     {
       "id": "mx6qpbarrbo6mx0tbw",
@@ -20600,25 +20625,6 @@
       "inPlexLibrary": true,
       "added": 1781457501424,
       "updatedAt": "2026-12-06T04:40:05.912006+00:00"
-    },
-    {
-      "id": "mqe1stf4srf3tooojo8",
-      "artist": "Alexander Spence",
-      "album": "Oar",
-      "date": "1969-05-19",
-      "rating": 4,
-      "notes": null,
-      "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mqe1stf4srf3tooojo8.jpg?v=1785089516425",
-      "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music117/v4/80/ab/5c/80ab5cfc-3565-9746-6146-2852a23042cf/888880129291.jpg/600x600bb.jpg",
-      "mbid": "af8b07a2-c313-4f66-adfe-76609c7201c8",
-      "wantToListen": false,
-      "hardToFind": false,
-      "unmatched": false,
-      "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
-      "added": 1781457501424,
-      "updatedAt": "2026-09-08T23:13:54.448555+00:00"
     },
     {
       "id": "mqe1stf4ss3bsf9q92k",
