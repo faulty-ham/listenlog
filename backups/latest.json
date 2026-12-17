@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-16T20:06:05.512623Z",
+  "exported_at": "2026-12-17T17:00:12.682387Z",
   "album_count": 2805,
   "albums": [
     {
@@ -32,25 +32,25 @@
       "artist": "Shirley & Dolly Collins",
       "album": "Love, Death & The Lady",
       "date": "1970",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxpvs3l4oj8oobi8d9o.jpg?v=1797410461309",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/4e/38/20/4e3820cd-616c-a50e-2af5-94e9c8a9b26f/842474111536.jpg/600x600bb.jpg",
       "mbid": "4df07f5b-9155-4494-a6a8-e34db7f21cbb",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
       "plex": {
         "key": "194063",
-        "type": "partial",
+        "type": "confirmed",
         "year": "1970",
         "album": "Love, Death & The Lady",
         "artist": "Shirley Collins & Dolly Collins"
       },
       "inPlexLibrary": true,
       "added": 1797410460713,
-      "updatedAt": "2026-12-16T08:41:01.359317+00:00"
+      "updatedAt": "2026-12-16T23:08:29.3068+00:00"
     },
     {
       "id": "mxpvrn5itcedlb2vao",
@@ -82,37 +82,37 @@
       "artist": "Shirley Collins and The Albion Country Band",
       "album": "No Roses",
       "date": "1971-10",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxpvqv39uuhndns9u4b.jpg?v=1797410404160",
       "artFallback": null,
       "mbid": "a7310ec8-6c50-4218-9099-6cee63dec4dc",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
       "plex": {
         "key": "194041",
-        "type": "partial",
+        "type": "confirmed",
         "year": "1971",
         "album": "No Roses",
         "artist": "Shirley Collins and The Albion Band"
       },
       "inPlexLibrary": true,
       "added": 1797410403045,
-      "updatedAt": "2026-12-16T08:40:12.01384+00:00"
+      "updatedAt": "2026-12-17T00:58:14.791484+00:00"
     },
     {
       "id": "mxpvq3snvlfvyo5q3fa",
       "artist": "Shirley Collins",
       "album": "False True Lovers",
       "date": "1959",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxpvq3snvlfvyo5q3fa.jpg?v=1797410368273",
       "artFallback": null,
       "mbid": "91dc5053-c92c-47ec-bb80-e77778e8760b",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
@@ -125,7 +125,7 @@
       },
       "inPlexLibrary": true,
       "added": 1797410367671,
-      "updatedAt": "2026-12-16T08:39:28.30788+00:00"
+      "updatedAt": "2026-12-16T21:33:46.412817+00:00"
     },
     {
       "id": "mxpvpnrd1ohttkufp69",
@@ -1205,19 +1205,19 @@
       "artist": "Shel Silverstein",
       "album": "Songs and Stories",
       "date": "2002",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mwio7txi5svo3ijqtaw.jpg?v=1794902302916",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/73/60/2b/73602b16-bf15-9adf-2849-28bfd2ae7e02/00602527874258.rgb.jpg/600x600bb.jpg",
       "mbid": "7aae630c-c537-4306-aa4b-ba1bfe0b0c9e",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
       "plex": null,
       "inPlexLibrary": false,
       "added": 1794797712198,
-      "updatedAt": "2026-12-06T04:40:23.422811+00:00"
+      "updatedAt": "2026-12-16T20:09:27.99065+00:00"
     },
     {
       "id": "mwio7npbazgboulclja",
