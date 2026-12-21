@@ -1,7 +1,32 @@
 {
-  "exported_at": "2026-12-20T15:54:37.650004Z",
-  "album_count": 2815,
+  "exported_at": "2026-12-21T19:59:46.798660Z",
+  "album_count": 2816,
   "albums": [
+    {
+      "id": "mxx1mhfrsacdvpolat",
+      "artist": "Various Artists",
+      "album": "Where the Action Is! Los Angeles Nuggets: 1965\u20131968",
+      "date": "2009-09-22",
+      "rating": 3,
+      "notes": null,
+      "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxx1mhfrsacdvpolat.jpg?v=1797843541422",
+      "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music/8c/c1/33/mzi.wutmdqwc.jpg/600x600bb.jpg",
+      "mbid": "8edea3d5-4447-4b14-88c1-771be8157c5b",
+      "wantToListen": false,
+      "hardToFind": false,
+      "unmatched": false,
+      "releaseType": "compilation",
+      "plex": {
+        "key": "122858",
+        "type": "exact",
+        "year": "2009",
+        "album": "Where the Action Is! Los Angeles Nuggets: 1965\u20131968",
+        "artist": "Various Artists"
+      },
+      "inPlexLibrary": true,
+      "added": 1797843539655,
+      "updatedAt": "2026-12-21T08:59:08.651946+00:00"
+    },
     {
       "id": "mxveieelbnxnsrrt7yw",
       "artist": "Frank Zappa",
