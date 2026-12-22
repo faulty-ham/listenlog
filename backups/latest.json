@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-21T19:59:46.798660Z",
+  "exported_at": "2026-12-22T17:46:56.072299Z",
   "album_count": 2816,
   "albums": [
     {
@@ -222,19 +222,25 @@
       "artist": "The Mothers of Invention",
       "album": "Absolutely Free",
       "date": "1967-06-26",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxu0yhesbg3v7jgv7h5.jpg?v=1797661022521",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/74/2a/c1/742ac1d4-d234-d8f0-361d-a2a15a227770/00824302555521.rgb.jpg/600x600bb.jpg",
       "mbid": "54d25c11-8e5b-4055-9423-2ef907e00b5a",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "194267",
+        "type": "exact",
+        "year": "1967",
+        "album": "Absolutely Free",
+        "artist": "The Mothers of Invention"
+      },
+      "inPlexLibrary": true,
       "added": 1797661021348,
-      "updatedAt": "2026-12-19T06:17:02.753678+00:00"
+      "updatedAt": "2026-12-22T07:19:10.139288+00:00"
     },
     {
       "id": "mxtxjwsvp0mw4x3gqud",
