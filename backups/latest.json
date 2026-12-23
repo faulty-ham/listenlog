@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-22T17:46:56.072299Z",
+  "exported_at": "2026-12-23T17:40:09.252379Z",
   "album_count": 2816,
   "albums": [
     {
@@ -146,76 +146,100 @@
       "artist": "The Mothers of Invention",
       "album": "Weasels Ripped My Flesh",
       "date": "1970-08-10",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxu0zuebdqm1r57tzgi.jpg?v=1797661085966",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6a/a9/f3/6aa9f3e5-16f1-7c6d-aa35-b4bcb3482c3f/00824302555729.rgb.jpg/600x600bb.jpg",
       "mbid": "51c56f90-14d5-407a-9cc8-c0973aafba75",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "194229",
+        "type": "exact",
+        "year": "1970",
+        "album": "Weasels Ripped My Flesh",
+        "artist": "The Mothers of Invention"
+      },
+      "inPlexLibrary": true,
       "added": 1797661084835,
-      "updatedAt": "2026-12-19T06:18:06.145653+00:00"
+      "updatedAt": "2026-12-23T00:30:47.671532+00:00"
     },
     {
       "id": "mxu0zk0yklrxzab1ifn",
       "artist": "The Mothers of Invention",
       "album": "Burnt Weeny Sandwich",
       "date": "1970-02-09",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxu0zk0yklrxzab1ifn.jpg?v=1797661072260",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/94/dd/95/94dd95a7-3af3-ddf3-94ae-7e4e24b405d1/00824302555620.rgb.jpg/600x600bb.jpg",
       "mbid": "8b3c4eed-26db-45a7-9407-e637f728ebb8",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "194241",
+        "type": "exact",
+        "year": "1970",
+        "album": "Burnt Weeny Sandwich",
+        "artist": "The Mothers of Invention"
+      },
+      "inPlexLibrary": true,
       "added": 1797661071394,
-      "updatedAt": "2026-12-19T06:17:52.440564+00:00"
+      "updatedAt": "2026-12-22T20:46:45.105241+00:00"
     },
     {
       "id": "mxu0zchn5tmx1u3btpf",
       "artist": "The Mothers of Invention",
       "album": "Uncle Meat",
       "date": "1969-04",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxu0zchn5tmx1u3btpf.jpg?v=1797661062230",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/15/97/cf/1597cf1b-68e1-5abf-a04a-1a8c4fe2453d/00824302778128.rgb.jpg/600x600bb.jpg",
       "mbid": "da8adddf-863f-48f9-83a4-6165fd127041",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "194308",
+        "type": "confirmed",
+        "year": "1969",
+        "album": "Uncle Meat",
+        "artist": "Frank Zappa"
+      },
+      "inPlexLibrary": true,
       "added": 1797661061627,
-      "updatedAt": "2026-12-19T06:17:42.409644+00:00"
+      "updatedAt": "2026-12-23T08:29:36.298375+00:00"
     },
     {
       "id": "mxu0z2hwe5e3r44tgx7",
       "artist": "The Mothers of Invention",
       "album": "Cruising With Ruben & The Jets",
       "date": "1968-11",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxu0z2hwe5e3r44tgx7.jpg?v=1797661050525",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/e6/e7/a6/e6e7a666-8876-14eb-851b-8f9a9d023c66/00824302100226.rgb.jpg/600x600bb.jpg",
       "mbid": "985538f2-6dce-4484-92a0-0114db780b4b",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "194252",
+        "type": "exact",
+        "year": "1968",
+        "album": "Cruising With Ruben & The Jets",
+        "artist": "The Mothers of Invention"
+      },
+      "inPlexLibrary": true,
       "added": 1797661048676,
-      "updatedAt": "2026-12-19T06:17:30.791656+00:00"
+      "updatedAt": "2026-12-22T19:59:50.499007+00:00"
     },
     {
       "id": "mxu0yhesbg3v7jgv7h5",
