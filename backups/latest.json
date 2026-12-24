@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-23T17:40:09.252379Z",
+  "exported_at": "2026-12-24T17:29:15.169495Z",
   "album_count": 2816,
   "albums": [
     {
@@ -127,19 +127,25 @@
       "artist": "The Mothers of Invention",
       "album": "The Grand Wazoo",
       "date": "1972-11",
-      "rating": null,
+      "rating": 3,
       "notes": null,
       "artUrl": "https://coverartarchive.org/release-group/0a1c4fcc-fad2-3a4f-ac0f-a732aa30f932/front",
       "artFallback": null,
       "mbid": "a2f0196c-0203-3755-ac90-08ac1585f64a",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "194302",
+        "type": "confirmed",
+        "year": "1972",
+        "album": "The Grand Wazoo",
+        "artist": "Frank Zappa"
+      },
+      "inPlexLibrary": true,
       "added": 1797661217294,
-      "updatedAt": "2026-12-19T06:20:17.75015+00:00"
+      "updatedAt": "2026-12-24T04:04:19.176033+00:00"
     },
     {
       "id": "mxu0zuebdqm1r57tzgi",
