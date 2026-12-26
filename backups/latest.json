@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-25T17:26:26.507404Z",
+  "exported_at": "2026-12-26T16:43:19.351337Z",
   "album_count": 2816,
   "albums": [
     {
@@ -51,19 +51,19 @@
       "artist": "Frank Zappa",
       "album": "Shut Up \u2019n Play Yer Guitar Some More",
       "date": "1981",
-      "rating": null,
+      "rating": 4,
       "notes": null,
       "artUrl": "https://pub-ca29303979dd403aadb5b4ea458deaaf.r2.dev/c5ca21ab-4a22-4524-ad5c-97eee58c414c/mxvei16dddedd6a4kl.jpg?v=1797744235213",
       "artFallback": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/9a/ba/fb/9abafbc3-4195-651d-0475-7bb860389c0f/00824302557327.rgb.jpg/600x600bb.jpg",
       "mbid": "ec57afac-8582-42a6-9668-c242735d0384",
-      "wantToListen": true,
+      "wantToListen": false,
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
       "plex": null,
       "inPlexLibrary": false,
       "added": 1797744234613,
-      "updatedAt": "2026-12-20T05:23:55.390554+00:00"
+      "updatedAt": "2026-12-26T01:53:47.853469+00:00"
     },
     {
       "id": "mxvehh1h70k2stnt2sy",
