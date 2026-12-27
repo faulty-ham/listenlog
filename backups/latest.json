@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-26T16:43:19.351337Z",
+  "exported_at": "2026-12-27T17:11:26.727599Z",
   "album_count": 2816,
   "albums": [
     {
@@ -5633,10 +5633,16 @@
       "hardToFind": false,
       "unmatched": false,
       "releaseType": "album",
-      "plex": null,
-      "inPlexLibrary": false,
+      "plex": {
+        "key": "192865",
+        "type": "exact",
+        "year": "2019",
+        "album": "Patience",
+        "artist": "Mannequin Pussy"
+      },
+      "inPlexLibrary": true,
       "added": 1788915741530,
-      "updatedAt": "2026-09-09T03:59:39.426+00:00"
+      "updatedAt": "2026-12-26T21:41:07.526421+00:00"
     },
     {
       "id": "mtte7mnskhz485rdhhi",
